@@ -1,0 +1,18 @@
+# Cloned application repositories (filled by scripts/onboard.ps1)
+repos/
+
+# Secrets and local files
+.env
+.env.*
+*.local.*
+.claude/settings.local.json
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

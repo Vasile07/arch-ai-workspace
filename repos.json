@@ -1,0 +1,68 @@
+{
+  "owner": "Vasile07",
+  "repos": [
+    {
+      "name": "arch-ai-api",
+      "url": "https://github.com/Vasile07/arch-ai-api.git",
+      "optional": false,
+      "visibility": "public",
+      "stack": "C# backend: business logic only, no retrieval or prompt logic",
+      "env": null,
+      "setup": [],
+      "checks": [],
+      "notes": "Checks are not defined yet (CI pipeline planned). Add them here once confirmed."
+    },
+    {
+      "name": "arch-ai-fe",
+      "url": "https://github.com/Vasile07/arch-ai-fe.git",
+      "optional": false,
+      "visibility": "public",
+      "stack": "React frontend",
+      "env": null,
+      "setup": [],
+      "checks": [],
+      "notes": "Checks are not defined yet (CI pipeline planned). Add them here once confirmed."
+    },
+    {
+      "name": "arch-ai-knowledge-base",
+      "url": "https://github.com/Vasile07/arch-ai-knowledge-base.git",
+      "optional": false,
+      "visibility": "public",
+      "stack": "Markdown knowledge base used for retrieval (RAG)",
+      "env": null,
+      "setup": [],
+      "checks": [],
+      "notes": "Markdown only. A markdown lint check may be added later."
+    },
+    {
+      "name": "arch-ai-model",
+      "url": "https://github.com/Vasile07/arch-ai-model.git",
+      "optional": false,
+      "visibility": "public",
+      "stack": "Python 3.14 + FastAPI: RAG pipeline, model server, evaluation harness",
+      "env": "venv",
+      "setup": [
+        "py -3.14 -m venv .venv",
+        "python -m pip install -e \".[dev]\""
+      ],
+      "checks": [
+        { "name": "lint", "run": "ruff check ." },
+        { "name": "format", "run": "ruff format --check ." },
+        { "name": "tests", "run": "pytest" },
+        { "name": "openapi", "run": "python scripts/export_openapi.py --check" }
+      ],
+      "notes": "Checks run inside the repository's .venv."
+    },
+    {
+      "name": "arch-ai-paper",
+      "url": "https://github.com/Vasile07/arch-ai-paper.git",
+      "optional": true,
+      "visibility": "private",
+      "stack": "Dissertation text. Private: never copy its content into this public workspace",
+      "env": null,
+      "setup": [],
+      "checks": [],
+      "notes": "Skipped automatically if the clone fails (no access)."
+    }
+  ]
+}
