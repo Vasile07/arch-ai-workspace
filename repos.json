@@ -31,7 +31,10 @@
       "stack": "Markdown knowledge base used for retrieval (RAG)",
       "env": null,
       "setup": [],
-      "checks": [],
+      "checks": [
+        { "name": "markdown", "run": "npx markdownlint-cli2 \"**/*.md\"" },
+        { "name": "structure", "run": "python scripts/check_docs.py" }
+      ],
       "notes": "Markdown only. A markdown lint check may be added later."
     },
     {
